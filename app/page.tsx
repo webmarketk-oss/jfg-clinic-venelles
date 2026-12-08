@@ -1,5 +1,5 @@
 "use client";
-/* JFG CLINIC VENELLES LASER — Black November jusqu'à -50% sur nos forfaits — PAS MARSEILLE 6 */
+/* JFG CLINIC VENELLES LASER — 1re séance aisselles 19 € + jusqu'à -40 % */
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 
@@ -15,7 +15,14 @@ const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const CENTER_NAME = "JFG Clinic";
 const CITY_NAME = "Venelles";
 const OFFER_LABEL =
-  "Black November — jusqu'à -50 % sur nos forfaits + bilan et séance test offerts";
+  "1re séance laser aisselles à 19 € + jusqu'à -40 % sur les forfaits + bilan et séance test offerts";
+
+const tickerItems = [
+  "1re séance laser aisselles à 19 €",
+  "Seulement 10 places en décembre",
+  "Jusqu'à -40 % sur nos forfaits laser",
+  "Bilan et séance test offerts",
+];
 
 const zones = [
   "Aisselles",
@@ -30,14 +37,14 @@ const zones = [
 
 const faq = [
   {
-    question: "C’est quoi l’offre Black November ?",
+    question: "La 1re séance aisselles à 19 €, c’est vrai ?",
     answer:
-      "Un tarif exceptionnel : jusqu’à -50 % sur nos forfaits laser, avec bilan et séance test offerts. Offre limitée.",
+      "Oui. La première séance laser aisselles est à 19 €. Offre limitée à 10 places en décembre, à JFG Clinic Venelles.",
   },
   {
-    question: "Le -50 % concerne quoi ?",
+    question: "Le -40 % concerne quoi ?",
     answer:
-      "Jusqu’à -50 % sur nos forfaits laser. Le tarif exact dépend des zones et est confirmé pendant le bilan.",
+      "En plus de la séance aisselles à 19 €, jusqu’à -40 % sur nos forfaits laser. Le tarif exact dépend des zones et est confirmé pendant le bilan.",
   },
   {
     question: "Le bilan et la séance test sont-ils vraiment offerts ?",
@@ -57,7 +64,7 @@ const faq = [
   {
     question: "L’offre est-elle limitée ?",
     answer:
-      "Oui. Black November, offre limitée : tarif exceptionnel jusqu’à -50 % sur nos forfaits, avec bilan et séance test offerts.",
+      "Oui. Seulement 10 places en décembre pour la 1re séance aisselles à 19 €. Jusqu’à -40 % sur les forfaits, avec bilan et séance test offerts.",
   },
 ];
 
@@ -215,14 +222,14 @@ export default function Home() {
           last_name: nom,
           email: payload.email,
           phone: payload.phone,
-          offre: "Black November -50",
+          offre: "Aisselles 19€ + jusqu'à -40%",
           axe: "Laser",
-          commentaire: `Black November — jusqu'à -50 % sur nos forfaits + bilan et séance test offerts — zones : ${selectedZones.join(", ") || "non précisé"} | Contact message : ${messageOptIn}`,
+          commentaire: `1re séance laser aisselles à 19 € (10 places décembre) + jusqu'à -40 % sur les forfaits — zones : ${selectedZones.join(", ") || "non précisé"} | Contact message : ${messageOptIn}`,
         },
       );
 
       track("Lead", {
-        content_name: "Black November -50",
+        content_name: "Aisselles 19€ + jusqu'à -40%",
         center: CITY_NAME,
         zones: selectedZones.join(", "),
       });
@@ -233,6 +240,14 @@ export default function Home() {
   }
 
   return (
+    <>
+      <div className="ticker" aria-label="Offre aisselles 19 euros">
+        <div className="ticker-track">
+          {[...tickerItems, ...tickerItems, ...tickerItems].map((item, index) => (
+            <span key={`${item}-${index}`}>{item}</span>
+          ))}
+        </div>
+      </div>
     <main className="site-shell">
       <header className="site-header" aria-label="JFG Clinic">
         <img alt="JFG Clinic" className="brand-logo" src="/jfg-logo-2026.jpg" />
@@ -240,17 +255,17 @@ export default function Home() {
 
       <section className="hero-section" aria-labelledby="page-title">
         <div className="hero-copy">
-          <p className="eyebrow">Black November · offre limitée</p>
-          <h1 id="page-title">Jusqu&apos;à -50 % sur nos forfaits</h1>
+          <p className="eyebrow">🔥 1ʳᵉ séance laser aisselles</p>
+          <h1 id="page-title">1ʳᵉ séance laser aisselles à seulement 19 €</h1>
           <p className="hero-subtitle">
-            Tarif exceptionnel · bilan et séance test offerts
+            🚨 Seulement 10 places disponibles en décembre !
           </p>
           <p className="hero-city">Venelles</p>
           <div className="trust-row" aria-label="Éléments de confiance">
-            <span>Black November</span>
-            <span>Jusqu&apos;à -50 % sur nos forfaits</span>
+            <span>Aisselles 19 €</span>
+            <span>10 places en décembre</span>
+            <span>Jusqu&apos;à -40 %</span>
             <span>Bilan offert</span>
-            <span>Séance test offerte</span>
           </div>
         </div>
 
@@ -285,13 +300,18 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="bonus-offer" aria-label="Jusqu'à -40 % sur les forfaits">
+        <p>Aussi disponible</p>
+        <strong>Jusqu&apos;à -40 % sur nos forfaits laser</strong>
+        <span>Bilan et séance test offerts</span>
+      </section>
+
       {step === "intro" && (
         <section className="quiz-panel" aria-labelledby="zone-question">
           <div>
-            <p className="offer-ready">Black November · tarif exceptionnel</p>
+            <p className="offer-ready">1ʳᵉ séance aisselles 19 € · 10 places</p>
             <p className="step-label">
-              2 étapes pour bloquer jusqu&apos;à -50 % sur nos forfaits, le
-              bilan et la séance test offerts
+              2 étapes pour réserver votre 1ʳᵉ séance aisselles à 19 €
             </p>
             <h2 id="zone-question">Quelle(s) zone(s) souhaitez-vous traiter ?</h2>
             <p className="helper-text">
@@ -326,7 +346,7 @@ export default function Home() {
             onClick={openForm}
             type="button"
           >
-            Voir mon offre
+            Je réserve à 19 €
           </button>
         </section>
       )}
@@ -340,13 +360,13 @@ export default function Home() {
           >
             Retour
           </button>
-          <p className="offer-ready">Dernière étape · Black November</p>
+          <p className="offer-ready">Dernière étape · 10 places en décembre</p>
           <p className="step-label">
-            On vous rappelle pour bloquer ce tarif exceptionnel
+            On vous rappelle pour bloquer votre séance aisselles à 19 €
           </p>
           <h2 id="form-title">
-            Vos coordonnées pour jusqu&apos;à -50 % sur nos forfaits, bilan et
-            séance test offerts.
+            Vos coordonnées pour la 1ʳᵉ séance aisselles à 19 € — et jusqu&apos;à
+            -40 % sur nos forfaits laser.
           </h2>
 
           <form className="lead-form" onSubmit={submitLead}>
@@ -406,7 +426,7 @@ export default function Home() {
               disabled={isSubmitting}
               type="submit"
             >
-              {isSubmitting ? "Envoi en cours..." : "Je profite de l'offre"}
+              {isSubmitting ? "Envoi en cours..." : "Je réserve à 19 €"}
             </button>
           </form>
         </section>
@@ -420,11 +440,10 @@ export default function Home() {
           <p className="step-label">Demande reçue</p>
           <h2 id="thanks-title">Toute notre équipe vous remercie !</h2>
           <div className="thanks-urgency" role="status">
-            <strong>Offre limitée Black November</strong>
+            <strong>Seulement 10 places en décembre</strong>
             <p>
-              Tarif exceptionnel jusqu&apos;à -50 % sur nos forfaits, avec
-              bilan et séance test offerts. Réservez avant la fin de
-              l&apos;opération.
+              1ʳᵉ séance laser aisselles à 19 €. Jusqu&apos;à -40 % sur nos
+              forfaits laser, avec bilan et séance test offerts.
             </p>
           </div>
           <a
@@ -439,9 +458,10 @@ export default function Home() {
             Réservation simple et rapide via Google Agenda
           </p>
           <p>
-            Nous avons bien reçu votre demande Black November : jusqu&apos;à
-            -50 % sur nos forfaits, bilan et séance test offerts à JFG Clinic
-            Venelles. Notre équipe prendra contact avec vous très rapidement.
+            Nous avons bien reçu votre demande : 1ʳᵉ séance aisselles à 19 €,
+            jusqu&apos;à -40 % sur nos forfaits laser, bilan et séance test
+            offerts à JFG Clinic Venelles. Notre équipe prendra contact avec vous
+            très rapidement.
           </p>
         </section>
       )}
@@ -477,5 +497,6 @@ export default function Home() {
         </div>
       </section>
     </main>
+    </>
   );
 }
