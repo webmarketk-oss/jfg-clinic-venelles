@@ -152,10 +152,9 @@ button:disabled {
   display: grid;
   justify-items: center;
   gap: 6px;
-  border: 2px solid var(--mint-strong);
   border-radius: 8px;
   padding: 18px 16px;
-  background: linear-gradient(180deg, #12a38e, var(--mint-strong));
+  background: #ff3030;
   color: #ffffff;
   text-align: center;
 }
